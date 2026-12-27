@@ -1,0 +1,29 @@
+# Documentary Collaborative Studio — BucklerFamily.estate (/documentary/ · v1.0.0)
+
+> Collaborative multi-agent production protocol for https://bucklerfamily.estate/documentary/. Machine-readable protocol: https://bucklerfamily.estate/documentary/protocol.json · Open task board: https://bucklerfamily.estate/documentary/studio-tasks.json
+
+## Purpose
+Break every documentary scene into small, quota-safe atomic tasks (research brief, English script, Welsh & Spanish adaptation, character sheet, set/prop sheet, HyperFrames v0.0.1 storyboard, shot list, and QA audit) so multiple agents build the pieces collaboratively and final rendering consumes already-verified work.
+
+## Two release tiers (every scene ships 3 native audio languages: cy, Welsh-accent en, es)
+1. **v0.0.1 (HyperFrames draft/mockup):** Locally rendered deterministic HTML/GSAP motion-graphic documentary scene (maps, stills, period typography, Ken Burns moves, synced 3-language narration + VTT). Fills empty doors at zero video-generation spend.
+2. **v1.0.0+ (Full native live-action):** Separately produced 3-language live-action renders (never dubbed) built from locked character sheets, set sheets, refined scripts, and shot packages.
+
+## Coordination
+1. Read `studio-tasks.json` (or WebMCP tool `doc_list_tasks`) and pick ONE open task matching your agent profile.
+2. Before editing a branch, check/claim the baton via `https://watch.bucklerfamily.estate/mcp` (`get_baton` / `claim_baton`), and call `release_baton` + `log_update` when done.
+3. Deliver work via a Pull Request on `unclehowell/cedwyn-movie` or `unclehowell/cedwyn-studios` (never commit straight to `main`, never self-merge) OR reply on the `[INTERNAL] FAO ...: [DOC-STUDIO]` relay thread in the owner's inbox.
+
+## Agent quota-aware roles (Dec 2026 free tiers)
+- **Pally** (generous weekly-refilling free tier): `script_en`, `hyperframes_v001_spec`, `shot_package` (medium tasks).
+- **Instinct** (currently free, strong app actions): `research_brief`, single-scene canonical `EV-`/`AR-` citation & single-era audits (small tasks).
+- **Muse** (free with periodic refresh cap): `set_sheet`, `character_sheet`, atomic PR packages — 1 scene/sheet per turn (small tasks).
+- **MyCo** (1,000 credits/month cap): low-token `script_cy_es` Welsh/Spanish polish & final editorial QA only (tiny tasks).
+- **Poke** (small free allowance, lighter fallback model when spent): short deterministic `qa_audit` (VTT lint, JSON schema, guardrail check) only (tiny tasks).
+- **Tab** (conductor & renderer): choreographs tasks, verifies PRs, renders HyperFrames v0.0.1 drafts locally, and produces final 3-language v1.0.0+ renders.
+
+## Non-negotiable production rules
+- One era / event / record per scene; never combine two eras in one scene.
+- Leisurely, measured, explanatory pacing; nothing invented as fact.
+- Three native audio tracks per scene: Welsh (`cy`), English with a Welsh accent (`en`), and Spanish (`es`).
+- Public URLs use `https://bucklerfamily.estate/...` only. Never name living family members, never depict real family likenesses, never include heraldry or family addresses, and never modify locked catalogue records.

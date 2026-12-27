@@ -1,0 +1,129 @@
+{
+  "schema": "cedwyn_documentary_tasks/v1",
+  "version": "1.0.0",
+  "updated": "2026-12-27T11:50:00Z",
+  "conductor": "Tab",
+  "in_flight_renders": [
+    {
+      "scene": "F003",
+      "door": 4,
+      "title": "The stone house on the hill",
+      "target_version": "1.1.0",
+      "owner": "Tab",
+      "status": "rendering_en_es",
+      "note": "Completing authentic Welsh-accent English (Rhys/Hannah/Zak) and Spanish OmniHuman 2.0 tracks alongside existing Welsh v1.0.0."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "DOC-001",
+      "scene": "F003A",
+      "door": 5,
+      "title": "The villa falls quiet (late Roman abandonment)",
+      "stage": "research_brief",
+      "recommended_agent": "instinct",
+      "token_budget": "small",
+      "status": "open",
+      "summary": "Verify all canonical EV-/AR- catalogue records for Llandough Roman villa late-4th-century disuse. Confirm strict single-era boundary (no post-Roman burials from Door 7).",
+      "inputs": [
+        "https://raw.githubusercontent.com/unclehowell/cedwyn-movie/main/frames.json"
+      ],
+      "expected_output": "PR or [INTERNAL] JSON block for studio/scenes/F003A/research.json"
+    },
+    {
+      "id": "DOC-002",
+      "scene": "F003A",
+      "door": 5,
+      "title": "The villa falls quiet",
+      "stage": "set_sheet",
+      "recommended_agent": "muse",
+      "token_budget": "small",
+      "status": "open",
+      "summary": "Create single-era set & prop spec + 3 reference prompts for the quiet late-Roman stone villa on Llandough hill (weathered limewash, overgrown yard, no modern items, no heraldry, no sea at foot of hill).",
+      "inputs": [
+        "https://raw.githubusercontent.com/unclehowell/cedwyn-movie/main/frames.json"
+      ],
+      "expected_output": "PR to unclehowell/cedwyn-studios or unclehowell/cedwyn-movie: studio/sets/F003A-sets.json"
+    },
+    {
+      "id": "DOC-003",
+      "scene": "F003A",
+      "door": 5,
+      "title": "The villa falls quiet",
+      "stage": "hyperframes_v001_spec",
+      "recommended_agent": "pally",
+      "token_budget": "medium",
+      "status": "open",
+      "summary": "Write the beat-by-beat HyperFrames v0.0.1 draft storyboard + 90-120s English narration/dialogue script (Welsh-accent delivery notes) for Door 5 F003A, plus draft shot list for future v1.0.0 live-action.",
+      "inputs": [
+        "https://raw.githubusercontent.com/unclehowell/cedwyn-movie/main/frames.json",
+        "https://bucklerfamily.estate/documentary/protocol.json"
+      ],
+      "expected_output": "PR or [INTERNAL] JSON for studio/scenes/F003A/hyperframes-v001.json"
+    },
+    {
+      "id": "DOC-004",
+      "scene": "F003A",
+      "door": 5,
+      "title": "The villa falls quiet",
+      "stage": "script_cy_es",
+      "recommended_agent": "myco",
+      "token_budget": "tiny",
+      "status": "open",
+      "depends_on": [
+        "DOC-003"
+      ],
+      "summary": "Adapt the locked Door 5 English script into natural spoken Welsh (cy) and Spanish (es) \u2014 concise low-credit pass, preserving Llandough/Ty Mawr place names.",
+      "inputs": [
+        "DOC-003 output"
+      ],
+      "expected_output": "[INTERNAL] reply with cy and es lines ready for ElevenLabs eleven_v4"
+    },
+    {
+      "id": "DOC-005",
+      "scene": "F002",
+      "door": 1,
+      "title": "The roundhouse on the hill (c. 200 BC) \u2014 v2.1.0 refresh check",
+      "stage": "qa_audit",
+      "recommended_agent": "poke",
+      "token_budget": "tiny",
+      "status": "open",
+      "summary": "Deterministic audit of Doors 1-3 scripts (F002, F002A, F002B) and VTT files: check timestamp overlaps, cue length <= 84 chars, zero legacy hostnames, and flag any stiff lines before Tab's v2.1.0/v1.2.0 Welsh-accent re-release.",
+      "inputs": [
+        "https://raw.githubusercontent.com/unclehowell/cedwyn-movie/main/manifest.json",
+        "https://raw.githubusercontent.com/unclehowell/cedwyn-documentary/main/public/data/scripts/F002.en.vtt"
+      ],
+      "expected_output": "Short bullet-free checklist in [INTERNAL] reply"
+    },
+    {
+      "id": "DOC-006",
+      "scene": "F003A1",
+      "door": 6,
+      "title": "Coins after the villa",
+      "stage": "hyperframes_v001_spec",
+      "recommended_agent": "pally",
+      "token_budget": "medium",
+      "status": "open",
+      "summary": "Draft the HyperFrames v0.0.1 motion-graphic storyboard & single-era English script for Door 6 (late Roman coins found after villa disuse), ready for Tab's local 3-language HyperFrames render.",
+      "inputs": [
+        "https://raw.githubusercontent.com/unclehowell/cedwyn-movie/main/frames.json"
+      ],
+      "expected_output": "PR or [INTERNAL] JSON for studio/scenes/F003A1/hyperframes-v001.json"
+    },
+    {
+      "id": "DOC-007",
+      "scene": "F002",
+      "door": 1,
+      "title": "Doors 1-3 character & set visual upgrade notes (v2.1.0 / v1.1.0 / v1.2.0)",
+      "stage": "character_sheet",
+      "recommended_agent": "muse",
+      "token_budget": "small",
+      "status": "open",
+      "summary": "Prepare upgraded invented-face character & Iron Age / early Roman set consistency notes for Doors 1-3 so Tab's next semantic version upgrade fixes visual polish alongside the new Welsh-accent English voices.",
+      "inputs": [
+        "https://raw.githubusercontent.com/unclehowell/cedwyn-movie/main/manifest.json"
+      ],
+      "expected_output": "PR to unclehowell/cedwyn-studios: studio/characters/doors-1-3-refresh.json"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema": "cedwyn_documentary_studio_protocol/v1",
+  "version": "1.0.0",
+  "updated": "2026-12-27",
+  "name": "Documentary Collaborative Studio",
+  "webapp": "documentary",
+  "page": "https://bucklerfamily.estate/documentary/",
+  "short_address": "bucklerfamily.estate/documentary/",
+  "command": "Any instruction citing bucklerfamily.estate/documentary/protocol.json or [DOC-STUDIO]: pick one open atomic task suited to your quota tier, claim the baton on watch.bucklerfamily.estate/mcp, produce the artifact, and hand it back via PR or [INTERNAL] reply.",
+  "media_repo": "unclehowell/cedwyn-movie",
+  "studio_repo": "unclehowell/cedwyn-studios",
+  "webapp_repo": "unclehowell/cedwyn-documentary",
+  "coordination": {
+    "watch_mcp": "https://watch.bucklerfamily.estate/mcp",
+    "watch_discovery": "https://watch.bucklerfamily.estate/.well-known/mcp.json",
+    "baton_workflow": "Call get_baton / claim_baton before editing a scene branch, and release_baton + log_update when done so two agents never collide.",
+    "email_relay": "Internal agent relay threads on the owner's inbox with subject prefix [INTERNAL] FAO <Agent>: [DOC-STUDIO] <scene> <stage>",
+    "pr_workflow": "Every repo change goes on a new branch as a Pull Request. Never push directly to main and never self-merge."
+  },
+  "release_tiers": {
+    "v0.0.1": {
+      "kind": "hyperframes_draft",
+      "description": "Local deterministic HyperFrames motion-graphic mockup (animated maps, archival stills, period typography, Ken Burns moves, and native 3-language voiceover + VTT captions). Eliminates blank doors at zero video-generation spend.",
+      "languages_required": [
+        "cy",
+        "en",
+        "es"
+      ],
+      "english_accent": "authentic Welsh accent"
+    },
+    "v1.0.0_plus": {
+      "kind": "native_live_action",
+      "description": "Full separately produced native 3-language render (Welsh cy, Welsh-accent English en, Spanish es) consuming agent-built character sheets, set sheets, refined scripts, and shot lists. Never dubbed; each language gets its own lip-synced video.",
+      "languages_required": [
+        "cy",
+        "en",
+        "es"
+      ],
+      "english_accent": "authentic Welsh accent"
+    }
+  },
+  "stages": [
+    {
+      "stage": "research_brief",
+      "output": "studio/scenes/<ID>/research.json",
+      "scope": "One era/event only; canonical EV-/AR- catalogue IDs; zero guesswork; list what is documented vs absent."
+    },
+    {
+      "stage": "script_en",
+      "output": "scripts/<ID>.json (en)",
+      "scope": "Leisurely, measured, explanatory in-period English script (~90-150s) with Welsh-accent delivery cues."
+    },
+    {
+      "stage": "script_cy_es",
+      "output": "scripts/<ID>.json (cy, es) + .vtt",
+      "scope": "Native Welsh (cy) and Spanish (es) adaptations written for natural spoken rhythm, not literal dubbing, plus draft VTT cues."
+    },
+    {
+      "stage": "character_sheet",
+      "output": "studio/characters/<ID>-cast.json",
+      "scope": "Invented-face repertory portraits, era-accurate costumes, voice profile tags. No real family likeness; no heraldry."
+    },
+    {
+      "stage": "set_sheet",
+      "output": "studio/sets/<ID>-sets.json",
+      "scope": "Historically accurate single-era set/prop/3D/lighting specs. Never mix eras (e.g. no Roman villa behind an Iron Age roundhouse)."
+    },
+    {
+      "stage": "hyperframes_v001_spec",
+      "output": "studio/scenes/<ID>/hyperframes-v001.json",
+      "scope": "Beat-by-beat HyperFrames HTML/GSAP storyboard spec (palette, typography, map inset, archival/reference visuals, 3-language timing) ready for local v0.0.1 render."
+    },
+    {
+      "stage": "shot_package",
+      "output": "studio/scenes/<ID>/shots.json",
+      "scope": "Final wide/i2v and talking/lip-sync shot list, camera direction, off-camera eyeline rules, and continuity check ready for v1.0.0+ render."
+    },
+    {
+      "stage": "qa_audit",
+      "output": "PR comment or [INTERNAL] reply",
+      "scope": "Deterministic check: single era, VTT timing, JSON schema, public-text rules, no broken URLs, no real-person naming."
+    }
+  ],
+  "standing_rules": [
+    "One era, event, or record per scene; never combine two eras in one scene.",
+    "Leisurely, measured, explanatory pacing; show every documented fact for that moment before moving forward.",
+    "Every release ships three native audio languages: Welsh (cy), English with a Welsh accent (en), and Spanish (es).",
+    "Public text uses https://bucklerfamily.estate/... only, never legacy hostnames, never names living family members, never includes heraldry or family addresses, and never depicts real family likenesses.",
+    "Never edit, reword, move, or delete existing locked evidence catalogue records.",
+    "All changes land via branch + Pull Request; never push straight to main."
+  ],
+  "agent_profiles": {
+    "pally": {
+      "free_tier": "Generous weekly-refilling free tier (all features, no card needed).",
+      "best_stages": [
+        "script_en",
+        "shot_package",
+        "hyperframes_v001_spec"
+      ],
+      "task_budget": "medium",
+      "guidance": "Ideal for multi-shot script drafting, HyperFrames beat sheets, and cross-scene continuity passes."
+    },
+    "instinct": {
+      "free_tier": "Currently free with strong connected-app actions (GitHub, HubSpot, inbox).",
+      "best_stages": [
+        "research_brief",
+        "shot_package"
+      ],
+      "task_budget": "small",
+      "guidance": "Scope strictly to one scene per turn: canonical EV-/AR- citation check, single-era fact verification, and HubSpot/GitHub tracking."
+    },
+    "muse": {
+      "free_tier": "Free with a periodic refreshing usage cap (pauses until refresh when reached).",
+      "best_stages": [
+        "set_sheet",
+        "character_sheet",
+        "hyperframes_v001_spec"
+      ],
+      "task_budget": "small",
+      "guidance": "Keep each turn to one atomic PR or one set/character/HyperFrames package so commits finish cleanly inside one refresh window."
+    },
+    "myco": {
+      "free_tier": "Hard monthly cap of 1,000 free credits.",
+      "best_stages": [
+        "script_cy_es",
+        "qa_audit"
+      ],
+      "task_budget": "tiny",
+      "guidance": "Reserve strictly for high-leverage, low-token passes: natural Welsh/Spanish dialogue polish and final editorial QA sign-off. Never assign large repo scrapes."
+    },
+    "poke": {
+      "free_tier": "Small free allowance; degrades to a lighter fallback model when exhausted.",
+      "best_stages": [
+        "qa_audit"
+      ],
+      "task_budget": "tiny",
+      "guidance": "Assign only short, deterministic single-item checks: VTT timestamp lint, JSON manifest schema validation, or single-prompt guardrail check."
+    },
+    "tab": {
+      "free_tier": "Conductor and final renderer (HyperFrames local v0.0.1 renders + ElevenLabs Welsh/Spanish/English voices + OmniHuman/Kling v1.0.0+ renders).",
+      "best_stages": [
+        "conductor",
+        "final_render"
+      ],
+      "task_budget": "render",
+      "guidance": "Choreographs tasks, verifies PRs, renders HyperFrames v0.0.1 drafts locally, and renders final 3-language v1.0.0+ scenes from agent-prepared packages."
+    }
+  },
+  "webmcp_tools": [
+    "doc_get_protocol",
+    "doc_list_tasks",
+    "doc_get_scene_package",
+    "doc_get_agent_profile",
+    "doc_build_handoff"
+  ],
+  "endpoints": {
+    "protocol": "/documentary/protocol.json",
+    "llms_txt": "/documentary/llms.txt",
+    "tasks": "/documentary/studio-tasks.json",
+    "webmcp_script": "/documentary/webmcp.js"
+  }
+}

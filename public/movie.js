@@ -660,8 +660,9 @@
       cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy link"; }, 1600);
     });
     row.appendChild(cp);
-    var ver = document.getElementById("cd-ver");
-    if (ver && ver.parentNode === pc) pc.insertBefore(row, ver.nextSibling);
-    else pc.appendChild(row);
+    // owner 29 Dec: share row at the BOTTOM of the playing modal, in place of
+    // the Version vX cy/en/es line, which is removed.
+    ["cd-ver", "cm-rv-row"].forEach(function (id) { var v = document.getElementById(id); if (v) v.remove(); });
+    pc.appendChild(row);
   }
 })();

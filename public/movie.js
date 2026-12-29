@@ -574,7 +574,7 @@
 (function () {
   var PHRASES = ["watch the latest scene cuts", "narrated evidence cards",
     "get each new scene by email", "card size", "page versions",
-    "e-books · new records by email", "small print: dotted links"];
+    "e-books · new records by email", "small print: dotted links", "share this page"];
   function norm(x) { return (x || "").replace(/\s+/g, " ").trim().toLowerCase(); }
   function kill(node) {
     var n = node;
@@ -601,6 +601,29 @@
       if (!a.closest("#cm-player")) kill(a);
     });
   }
+
+  // SOP enforcement on any injected selector (owner, 28 Dec 2026): four options
+  // only — Latest paid, Latest free, Old, Oldest. Future/in-production versions
+  // are not shown; older ones between Old and Oldest are not shown.
+  function fixSelectors() {
+    document.querySelectorAll("select").forEach(function (sel) {
+      var opts = Array.prototype.slice.call(sel.options).filter(function (o) { return /v\d+\.\d+\.\d+/.test(o.textContent); });
+      if (!opts.length) return;
+      var made = opts.filter(function (o) { return !/not yet made|in production|coming/i.test(o.textContent); });
+      made.sort(function (a, b) {
+        var pa = a.textContent.match(/v(\d+)\.(\d+)\.(\d+)/), pb = b.textContent.match(/v(\d+)\.(\d+)\.(\d+)/);
+        for (var i = 1; i <= 3; i++) { if (+pa[i] !== +pb[i]) return +pb[i] - +pa[i]; } return 0;
+      });
+      var keep = made.filter(function (o, i) { return i < 3 || i === made.length - 1; });
+      opts.forEach(function (o) { if (keep.indexOf(o) < 0) o.remove(); });
+      keep.forEach(function (o, i) {
+        var role = keep.length === 1 ? "Latest free" : i === 0 ? "Latest paid" : i === 1 ? "Latest free" : i === keep.length - 1 ? "Oldest" : "Old";
+        if (o.textContent.indexOf(role) !== 0) o.textContent = role + " · " + o.textContent.replace(/^(Latest paid|Latest free|Old|Oldest) · /, "");
+      });
+    });
+  }
+  fixSelectors();
+  new MutationObserver(function () { fixSelectors(); }).observe(document.documentElement, {childList: true, subtree: true});
   strip();
   new MutationObserver(function () { strip(); }).observe(document.documentElement, {childList: true, subtree: true});
   setTimeout(strip, 800); setTimeout(strip, 2500);
